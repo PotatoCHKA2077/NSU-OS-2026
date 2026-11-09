@@ -14,7 +14,6 @@ int main(int argc, char *argv[ ]) {
                 perror("child process failed");
                 exit(1);
             }
-       
         printf("\n Какой-либо текст.\n");
     } else if (pid == 0) {
         execl("/bin/cat", "cat", "long-file.txt", (char*) 0);
