@@ -1,5 +1,4 @@
 #include <ctype.h>
-#include <errno.h>
 #include <stdio.h>
 #include <sys/types.h>
 #include <sys/wait.h>
@@ -25,18 +24,15 @@ int main() {
         while (written < MSGSIZE) {
             ssize_t w = write(fildes[1], msg_out + written, MSGSIZE - written);
             if (w == -1) {
-                if (errno == EINTR) {
-                    continue;
-                }
-
                 perror("Write operation failed");
                 return 3;
             }
-            if (w == 0) {
-                fprintf(stderr, "Write return 0\n");
-                return 4;
-            }
             written += w;
+        }
+
+        if (waitpid(pid, NULL, 0) == -1) {
+            perror("child process failed");
+            return 5;
         }
 
         close(fildes[1]);
@@ -48,22 +44,17 @@ int main() {
         while (readed < MSGSIZE) {
             ssize_t r = read(fildes[0], msg_in + readed, MSGSIZE - readed);
             if (r == -1) {
-                if (errno == EINTR) {
-                    continue;
-                }
-                
                 perror("Read operation falied");
                 return 4;
             }
             if (r == 0) {
-                fprintf(stderr, "Unexpected EOF\n");
-                return 4;
+                break;
             }
             readed += r;
         }
 
         for (int i = 0; i < readed && msg_in[i] != '\0'; i++) {
-            printf("%c", toupper(msg_in[i]));
+            printf("%c", toupper((unsigned char)msg_in[i]));
         }
 
         close(fildes[0]);
