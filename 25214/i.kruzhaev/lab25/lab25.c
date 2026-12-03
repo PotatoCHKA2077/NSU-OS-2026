@@ -52,7 +52,7 @@ int main() {
         }
 
         for (int i = 0; i < readed && msg_in[i] != '\0'; i++) {
-            printf("%c", toupper((unsigned char)msg_in[i]));
+            printf("%c", (unsigned char)toupper((unsigned char)msg_in[i]));
         }
 
         close(fildes[0]);
