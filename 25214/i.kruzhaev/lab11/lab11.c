@@ -3,7 +3,7 @@
 
 extern char** environ;
 
-int execvpe(const char* file, char* argv[], char* envp[]) {
+int execvpe(char* file, char* argv[], char* envp[]) {
     char** old_environ = environ;
     environ = envp;
     
@@ -17,8 +17,9 @@ int main() {
     char* args[] = {"./prog", NULL};
     char* env[] = {"TZ=Europe/London", "editor=vi", NULL};
 
-    execvpe("./prog", args, env);
-    
-    perror("execvpe failed");
-    return -1;
+    if (execvpe("./prog", args, env) == -1) {
+        perror("execvpe failed");
+        return -1;
+    }
+    return 0;
 }
