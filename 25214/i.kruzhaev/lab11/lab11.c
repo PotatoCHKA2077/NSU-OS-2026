@@ -14,10 +14,10 @@ int execvpe(char* file, char* argv[], char* envp[]) {
 }
 
 int main() {
-    char* args[] = {"./prog", NULL};
+    char* args[] = {"env", NULL};
     char* env[] = {"TZ=Europe/London", "editor=vi", NULL};
 
-    if (execvpe("./prog", args, env) == -1) {
+    if (execvpe("env", args, env) == -1) {
         perror("execvpe failed");
         return -1;
     }
